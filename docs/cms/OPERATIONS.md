@@ -130,7 +130,7 @@ Production credentials are injected per command (1Password `op run`, or a one-ti
 3. **Prepare production data** (production credentials, `APP_ENV=production`, `EXPECTED_DB_ENDPOINT=ep-super-math-bcor7o8w`):
    `npm run payload:migrate` → `npm run seed` → `ADMIN_NAME=… ADMIN_EMAIL=… npm run users:bootstrap-admin` (once per admin) → `npm run cms:verify` (must say *ready*).
 4. **Stage the deploy:** Vercel → Settings → Environments → Production → turn **off** "Auto-assign Custom Production Domains". The next production build gets its own URL but not the domain.
-5. **Merge** `cms-payload` into the production branch (`golf-flyer-redesign`) and push. The production build checks that no migrations are pending.
+5. **Merge** `cms-payload` into the production branch (`golf-flyer-redesign`) and push. The production build checks that no migrations are pending. Note: in this Vercel project pushes build as Preview; production is updated by **Promote** on that build (Vercel → the deployment → ⋯ → Promote), which rebuilds it with the Production settings.
 6. **Test the staged build** at its deployment URL: `PLAYWRIGHT_BASE_URL=<that url> npm run test:e2e` and `npm run test:visual`. Public pages only: the CMS login works on the real domain only (allowed origins).
 7. **Promote:** Vercel → Deployments → that deployment → ⋯ → **Promote**. Smoke-test the domain (`PLAYWRIGHT_BASE_URL=https://weisburnforsheriff.com npm run test:e2e`), then turn auto-assign back **on**.
 8. **First production backup:** `BACKUP_DIR=<folder outside the repo> npm run backup` (production credentials).
