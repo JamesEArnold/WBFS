@@ -15,7 +15,7 @@ The guides are written in `cms/help/guides.ts`. Their screenshots come from `npm
 - **Create a brand-new page** (/admin/help/new-page): Build a new page from ready-made sections, publish it, and add it to the menu.
 
 ## Events
-- **Add a new event** (/admin/help/add-event): Put a fundraiser, parade or appearance on the Events page, with its own page and flyer.
+- **Add a new event** (/admin/help/add-event): Put a fundraiser, parade or appearance on the Events page in a minute: name, day and place are enough.
 - **Mark an event sold out, finished, or remove it** (/admin/help/update-event): Show a “sold out” banner, take a finished event off the list, or remove an event completely.
 - **Choose which event shows on the Home page** (/admin/help/feature-event): Pick the event shown in the strip under the photo on the Home page, or hide the strip.
 
