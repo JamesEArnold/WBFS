@@ -2,11 +2,12 @@
 
 import { toast, useUploadHandlers } from '@payloadcms/ui';
 import { type ReactNode, useEffect } from 'react';
-import { reportUploadFailures } from '@/lib/cms/uploadFailures';
+import { reportSaveFailures, reportUploadFailures } from '@/lib/cms/uploadFailures';
 
 /**
  * Makes failed photo and PDF uploads show as failed (see lib/cms/uploadFailures.ts).
- * Does nothing locally, where files upload through the server instead of to Blob.
+ * Two steps can fail: sending the file to Blob (skipped locally, where files
+ * upload through the server), then saving its Photos & Files record.
  */
 export function UploadFailures({ children }: { children?: ReactNode }) {
   const { getUploadHandler, setUploadHandler } = useUploadHandlers();
@@ -19,5 +20,12 @@ export function UploadFailures({ children }: { children?: ReactNode }) {
       setUploadHandler({ collectionSlug: 'media', handler: upload });
     };
   }, [getUploadHandler, setUploadHandler]);
+  useEffect(() => {
+    const original = window.fetch;
+    window.fetch = reportSaveFailures(original.bind(window));
+    return () => {
+      window.fetch = original;
+    };
+  }, []);
   return <>{children}</>;
 }

@@ -11,6 +11,10 @@ import {
   REST_PUT,
 } from '@payloadcms/next/routes'
 
+// Added by hand (keep it if this file is regenerated): saving a large photo makes three resized
+// copies, which can take longer than this Vercel project's 10-second default.
+export const maxDuration = 60
+
 export const GET = REST_GET(config)
 export const POST = REST_POST(config)
 export const DELETE = REST_DELETE(config)
