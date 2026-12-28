@@ -6,6 +6,7 @@ import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { blobToken as getBlobToken } from './lib/blob-token';
+import { adminServerURL } from './lib/server-url';
 
 import { Events } from './cms/collections/Events';
 import { MAX_UPLOAD_MB, Media } from './cms/collections/Media';
@@ -22,7 +23,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const blobToken = getBlobToken();
 
-const serverURL = (process.env.NEXT_PUBLIC_SERVER_URL || '').replace(/\/$/, '');
+const serverURL = adminServerURL(process.env.NEXT_PUBLIC_SERVER_URL);
 /** The only origins allowed to use a CMS login cookie or call the API from a browser. */
 const siteOrigins = [...new Set([serverURL, 'https://weisburnforsheriff.com', 'https://www.weisburnforsheriff.com'].filter(Boolean))];
 
@@ -41,7 +42,8 @@ export default buildConfig({
       beforeDashboard: ['/cms/components/help/HowToDashboard#HowToDashboard', '/cms/components/quick/QuickActions#QuickActions'],
       beforeNavLinks: ['/cms/components/help/HelpNavLink#HelpNavLink'],
       // Click part of the Live Preview to jump to that field in the form.
-      providers: ['/cms/components/PreviewJump#PreviewJump'],
+      // UploadFailures must stay in this list: it wraps the Blob upload handler the storage plugin adds after it.
+      providers: ['/cms/components/PreviewJump#PreviewJump', '/cms/components/UploadFailures#UploadFailures'],
       views: {
         help: { Component: '/cms/components/help/HelpView#HelpView', path: '/help', exact: true },
         helpGuide: { Component: '/cms/components/help/HelpView#HelpView', path: '/help/:guide' },
