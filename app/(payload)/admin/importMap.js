@@ -28,7 +28,7 @@ import { HowToDashboard as HowToDashboard_edf1ef588d0e81568be08644ef51f8fa } fro
 import { QuickActions as QuickActions_ff70ddf54307ef35ac96942ab5d4e9ad } from '../../../cms/components/quick/QuickActions'
 import { HelpNavLink as HelpNavLink_62adf9f34065aa54f51ff1eb555b4d6d } from '../../../cms/components/help/HelpNavLink'
 import { PreviewJump as PreviewJump_0640f06f9735fb2edad0aa6dc59bdade } from '../../../cms/components/PreviewJump'
-import { UploadFailures as UploadFailures_8fadd24e346d3673b0dc3d4ff10df821 } from '../../../cms/components/UploadFailures'
+import { UploadFeedback as UploadFeedback_9686c3731b93ecde627da42719f6d913 } from '../../../cms/components/UploadFeedback'
 import { HelpView as HelpView_8d6c4bb974c93f3ab16f6ae0dca9ddfc } from '../../../cms/components/help/HelpView'
 import { NewEventView as NewEventView_4a9ebfc2ea411445e8b59209d60538c0 } from '../../../cms/components/quick/NewEventView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -66,7 +66,7 @@ export const importMap = {
   "/cms/components/quick/QuickActions#QuickActions": QuickActions_ff70ddf54307ef35ac96942ab5d4e9ad,
   "/cms/components/help/HelpNavLink#HelpNavLink": HelpNavLink_62adf9f34065aa54f51ff1eb555b4d6d,
   "/cms/components/PreviewJump#PreviewJump": PreviewJump_0640f06f9735fb2edad0aa6dc59bdade,
-  "/cms/components/UploadFailures#UploadFailures": UploadFailures_8fadd24e346d3673b0dc3d4ff10df821,
+  "/cms/components/UploadFeedback#UploadFeedback": UploadFeedback_9686c3731b93ecde627da42719f6d913,
   "/cms/components/help/HelpView#HelpView": HelpView_8d6c4bb974c93f3ab16f6ae0dca9ddfc,
   "/cms/components/quick/NewEventView#NewEventView": NewEventView_4a9ebfc2ea411445e8b59209d60538c0,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

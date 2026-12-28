@@ -42,8 +42,8 @@ export default buildConfig({
       beforeDashboard: ['/cms/components/help/HowToDashboard#HowToDashboard', '/cms/components/quick/QuickActions#QuickActions'],
       beforeNavLinks: ['/cms/components/help/HelpNavLink#HelpNavLink'],
       // Click part of the Live Preview to jump to that field in the form.
-      // UploadFailures must stay in this list: it wraps the Blob upload handler the storage plugin adds after it.
-      providers: ['/cms/components/PreviewJump#PreviewJump', '/cms/components/UploadFailures#UploadFailures'],
+      // UploadFeedback must stay in this list: it replaces the Blob upload handler the storage plugin adds after it.
+      providers: ['/cms/components/PreviewJump#PreviewJump', '/cms/components/UploadFeedback#UploadFeedback'],
       views: {
         help: { Component: '/cms/components/help/HelpView#HelpView', path: '/help', exact: true },
         helpGuide: { Component: '/cms/components/help/HelpView#HelpView', path: '/help/:guide' },
